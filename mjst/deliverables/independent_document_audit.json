@@ -1,0 +1,127 @@
+{
+  "docx_sha256": "3bc8a5fda2b790331cc2e2fb8634e12cdfe356c91b3178f59642dec8e3470557",
+  "all_expected_text_blocks_found": 76,
+  "table_checks": [
+    {
+      "number": 1,
+      "rows": 7,
+      "columns": 3,
+      "width_twips": 6192,
+      "values_match": true,
+      "rows_cannot_split": true,
+      "data_cell_borders_absent": true
+    },
+    {
+      "number": 2,
+      "rows": 10,
+      "columns": 3,
+      "width_twips": 6192,
+      "values_match": true,
+      "rows_cannot_split": true,
+      "data_cell_borders_absent": true
+    },
+    {
+      "number": 3,
+      "rows": 4,
+      "columns": 2,
+      "width_twips": 6192,
+      "values_match": true,
+      "rows_cannot_split": true,
+      "data_cell_borders_absent": true
+    },
+    {
+      "number": 4,
+      "rows": 7,
+      "columns": 6,
+      "width_twips": 6192,
+      "values_match": true,
+      "rows_cannot_split": true,
+      "data_cell_borders_absent": true
+    },
+    {
+      "number": 5,
+      "rows": 7,
+      "columns": 5,
+      "width_twips": 6192,
+      "values_match": true,
+      "rows_cannot_split": true,
+      "data_cell_borders_absent": true
+    },
+    {
+      "number": 6,
+      "rows": 9,
+      "columns": 6,
+      "width_twips": 6192,
+      "values_match": true,
+      "rows_cannot_split": true,
+      "data_cell_borders_absent": true
+    },
+    {
+      "number": 7,
+      "rows": 13,
+      "columns": 5,
+      "width_twips": 6192,
+      "values_match": true,
+      "rows_cannot_split": true,
+      "data_cell_borders_absent": true
+    },
+    {
+      "number": 8,
+      "rows": 13,
+      "columns": 5,
+      "width_twips": 6192,
+      "values_match": true,
+      "rows_cannot_split": true,
+      "data_cell_borders_absent": true
+    },
+    {
+      "number": 9,
+      "rows": 4,
+      "columns": 5,
+      "width_twips": 6192,
+      "values_match": true,
+      "rows_cannot_split": true,
+      "data_cell_borders_absent": true
+    }
+  ],
+  "section_geometry_matches_template": true,
+  "preserve_only_parts": [
+    "word/numbering.xml",
+    "word/fontTable.xml",
+    "word/_rels/fontTable.xml.rels",
+    "word/styles.xml",
+    "docProps/custom.xml",
+    "_rels/.rels",
+    "word/theme/theme1.xml",
+    "word/fonts/Bodoni-italic.ttf",
+    "word/fonts/Bodoni-regular.ttf",
+    "word/fonts/Bodoni-boldItalic.ttf",
+    "word/fonts/Bodoni-bold.ttf",
+    "word/media/image4.png"
+  ],
+  "reference_count": 17,
+  "visible_reference_urls": [
+    "https://registry.opendata.aws/cse-cic-ids2018/",
+    "https://doi.org/10.3390/math14152687",
+    "https://www.unb.ca/cic/datasets/ids-2017.html",
+    "https://www.unb.ca/cic/datasets/ids-2018.html",
+    "https://doi.org/10.1109/ACCESS.2024.3472907",
+    "https://doi.org/10.3390/sym15061251",
+    "https://doi.org/10.1186/s42400-026-00574-7",
+    "https://doi.org/10.1109/SPW53761.2021.00009",
+    "https://doi.org/10.3390/electronics15173761",
+    "https://doi.org/10.1109/ACCESS.2026.3703481",
+    "https://www.jmlr.org/papers/v12/pedregosa11a.html",
+    "https://www.usenix.org/conference/usenixsecurity19/presentation/pendlebury",
+    "https://doi.org/10.1371/journal.pone.0118432",
+    "https://doi.org/10.3390/electronics14010069",
+    "https://doi.org/10.5220/0006639801080116",
+    "https://doi.org/10.1109/SP.2010.25",
+    "https://doi.org/10.3390/electronics13061072"
+  ],
+  "reference_authors_cited": true,
+  "known_author_identity_absent": true,
+  "abstract_words": 174,
+  "drawings_including_template_fallbacks": 6,
+  "note": "No external DOI-content assertions are inferred from this structural check."
+}

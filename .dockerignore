@@ -1,0 +1,9 @@
+.venv
+.playwright
+.git
+__pycache__
+data
+artifacts
+*.log
+tests
+.env

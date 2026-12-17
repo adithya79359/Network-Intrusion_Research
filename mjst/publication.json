@@ -1,0 +1,12 @@
+{
+  "status": "published",
+  "repository": "https://github.com/adithya79359/Network-Intrusion-Detection-System",
+  "branch": "research-cic-2026",
+  "commit": "ebc67604c654ea7a1e6995820f5311654f48349b",
+  "url": "https://github.com/adithya79359/Network-Intrusion-Detection-System/tree/ebc67604c654ea7a1e6995820f5311654f48349b/research/cic-cross-year-2026-12",
+  "verification": "git push succeeded; git ls-remote confirmed exact branch commit",
+  "default_branch_changed": false,
+  "public_package_includes_2017_feature_values": false,
+  "public_package_includes_2017_reconstruction_and_all_scores": true,
+  "zenodo_doi": null
+}

@@ -1,0 +1,128 @@
+[
+  {
+    "path": "word/header1.xml",
+    "bytes": 3619,
+    "sha256": "24b6943f9333811b5b4cf1bfc9cd585d0989fb0d98484687f7aaea5c243dc6d4",
+    "class": "editable-content-only"
+  },
+  {
+    "path": "word/header2.xml",
+    "bytes": 3587,
+    "sha256": "fc1a15e100a97d5ee84e937ca72bb8ea1ba03d116635834eba95a696ef5fc91a",
+    "class": "editable-content-only"
+  },
+  {
+    "path": "word/header3.xml",
+    "bytes": 3602,
+    "sha256": "5639179fd356632c93889c58f5fe271ae60ad7ac5fef92093dbc5915b05bc98e",
+    "class": "editable-content-only"
+  },
+  {
+    "path": "word/footer1.xml",
+    "bytes": 4932,
+    "sha256": "18e62865dd82d8d0e73b91125c64dcbfb0401bf055d834adff90dc2f4ad06c91",
+    "class": "editable-content-only"
+  },
+  {
+    "path": "word/footer2.xml",
+    "bytes": 3822,
+    "sha256": "e4f96569d70d7b0549a04a0d30012e3902a2fb6d306eaa1b0ad9835d8519a285",
+    "class": "editable-content-only"
+  },
+  {
+    "path": "word/numbering.xml",
+    "bytes": 3722,
+    "sha256": "a1b30c8599ad03d6f76857ebdaf066f2e54ba7eda0a47b79ff50f5e54c2f209b",
+    "class": "preserve-only"
+  },
+  {
+    "path": "word/settings.xml",
+    "bytes": 2184,
+    "sha256": "26855812c9038497bdd0ba52f8724a6f5e88f78ed68725c2b31f62bb4eb42c68",
+    "class": "editable-conditionally"
+  },
+  {
+    "path": "word/fontTable.xml",
+    "bytes": 2197,
+    "sha256": "c8d2b76e83b4f81bc034b6e2e57fce8badf4b4c05ad775cd612f771e4df3b699",
+    "class": "preserve-only"
+  },
+  {
+    "path": "word/_rels/fontTable.xml.rels",
+    "bytes": 711,
+    "sha256": "025446d46f45afe7feff6bb10778d5a0d5fca1918bc84a9ad018c52a37e66c3b",
+    "class": "preserve-only"
+  },
+  {
+    "path": "word/styles.xml",
+    "bytes": 5767,
+    "sha256": "80c4b960fe73fa18d530ce3d530a79a6f732896d7e50b2edd395fc9e63209277",
+    "class": "preserve-only"
+  },
+  {
+    "path": "docProps/custom.xml",
+    "bytes": 403,
+    "sha256": "5e490568771b24fc067c8c33fed216f69d244fdddc8ffb09bf4edf97296f898c",
+    "class": "preserve-only"
+  },
+  {
+    "path": "word/document.xml",
+    "bytes": 159965,
+    "sha256": "13a855fc8f37fb23722d688ea3fd81e461f346dd8bebb2aed4bfd78c34edbae6",
+    "class": "editable-conditionally"
+  },
+  {
+    "path": "word/_rels/document.xml.rels",
+    "bytes": 1762,
+    "sha256": "0e332e258179c1ef2268da60930b9093cca84b012945adbfe657afc2e87b4f71",
+    "class": "editable-conditionally"
+  },
+  {
+    "path": "_rels/.rels",
+    "bytes": 445,
+    "sha256": "8cc02b8fabe1cef4e170c498ef505e6368dff1a3052fbc7bd187c79bcbd99907",
+    "class": "preserve-only"
+  },
+  {
+    "path": "word/theme/theme1.xml",
+    "bytes": 7643,
+    "sha256": "b2295d3198893d2c03f5e584c749a15751b798aefdcd9bee2889f13903d68cb2",
+    "class": "preserve-only"
+  },
+  {
+    "path": "word/fonts/Bodoni-italic.ttf",
+    "bytes": 73960,
+    "sha256": "578a43cbc2dd258ad25eed81490803c1246a5662234768411596662dec586aef",
+    "class": "preserve-only"
+  },
+  {
+    "path": "word/fonts/Bodoni-regular.ttf",
+    "bytes": 63084,
+    "sha256": "cb07028a61a5d2ee81321b4b3e2a9eab86836064adeb80a894e12bcad0c44035",
+    "class": "preserve-only"
+  },
+  {
+    "path": "word/fonts/Bodoni-boldItalic.ttf",
+    "bytes": 68632,
+    "sha256": "dfedd5487d6c604c4abe6bd20d44f5827efc654aceb546892870fdbd4e42d2ef",
+    "class": "preserve-only"
+  },
+  {
+    "path": "word/fonts/Bodoni-bold.ttf",
+    "bytes": 58560,
+    "sha256": "39fe6fb3530db9bfd321567f5ab76af10b246a9adcb91268f0f157671b83bd04",
+    "class": "preserve-only"
+  },
+  {
+    "path": "word/media/image4.png",
+    "bytes": 70,
+    "sha256": "18d840af2c50eff9a5241d4b50833a596e6b71af0cee87cf2b3435345f2f7aba",
+    "class": "preserve-only"
+  },
+  {
+    "path": "[Content_Types].xml",
+    "bytes": 2050,
+    "sha256": "bbe20f6533f9a9f6c9fe16d047d170b418b3eb39bf8cfd9b885270b6a4f61514",
+    "class": "editable-conditionally"
+  }
+]

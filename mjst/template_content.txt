@@ -1,0 +1,108 @@
+Title of the Manuscript
+Author’s Name
+1
+, Author’s Name
+2
+, and Corresponding Author’s Name
+3*
+1
+Name of the Department or College
+2
+Name of the Department or College
+Name of the University/Institution
+City, Postal Code, Country
+3
+Name of the Department or College
+Name of the University/Institution
+City, Postal Code, Country
+*
+corresponding.author’s.
+emailaddress@school.edu.ph
+Date received: 
+Revision accepted: 
+Abstract
+A concise and factual abstract is required. The abstract should state briefly the research problem/gap, research objectives, methodology, the principal results with number values and major conclusions. An abstract is often presented separately from the manuscript; hence, it must be able to stand alone, preferably typed in one paragraph and should not exceed 250 words.
+Keywords
+:
+ only, choose, five, meaningful keywords, and arrange them alphabetically
+ 
+                  
+Introduction
+This section should provide a clear statement of the problem, sufficient background information to set the work in context, a discussion of related literature, and objectives of the study. The suggested approach in writing the Introduction is the following:
+ 
+In the first paragraph, start with the issue/problem/importance that prompted the conduct of the study. 
+ 
+In the succeeding paragraphs, proceed with a review of extant literature about the issue or problem: discuss similarities and differences of these studies and identify the gaps. 
+ 
+In the last paragraph, gradually transition to your study objectives, which hope to fill in the identified gaps. Please note that in writing your objectives, it should be in paragraph form not in bullet points. 
+Methodology
+This should be concise but provide sufficient detail to allow the work to be repeated by others. However, only truly new procedures should be described in detail; previously published procedures should be cited, and important modifications of published procedures should be mentioned briefly. In this section, describe what was done – methodological choices, materials, and analytical tools.
+2.1 Subsection Title
+The study protocol number, and the name of issuing Institutional Ethics Committee and Institutional Animal Care Unit or Provincial/City/Municipal Veterinary Office for health-related studies involving human participants and animal subjects, respectively, should be written in the Methodology section.
+2.2 Subsection Title
+All equipment used must be stated along with their make and model, manufacturer, and country of origin. Example: … 
+using a spectrometer (240Z AA, Agilent, United Kingdom)
+. 
+2.3 Subsection Title
+All equations should be cited in the Methodology and not somewhere else (i.e., Results and Discussion). Please use the MS Word Equation in making equations. Example: 
+The determination of the pulley size was calculated using Equation 1.
+                                         (1)        
+where D
+o
+ is the diameter of the driver (motor); D
+a
+ = diameter of the driven shaft (machine); N
+o
+ is the speed of the driver (motor) (rpm); N
+a
+ = speed of the driven shaft (machine) (rpm).                                 
+2.3.1 Sub-subsection 
+(if applicable)
+Results and Discussion
+Results should be presented in a logical sequence in the text, tables, graphs and figures; repetitive presentation of the same data in different forms should be avoided. The discussion of results should provide descriptions and explanations of observed phenomena, trends, optimized values and other information that illustrate how these results relate to those obtained in similar previous works. The results and discussion should not be separated into different subsections. Your results must be directly followed by your discussion.
+3.1 Subsection Title
+When including tables and figures, they should be mentioned in the preceding paragraph/sentence just like the case of equations. Example: 
+as shown in Table 1, …
+Table 1. Table title
+Heading Title
+Heading Title
+Heading Title
+Legends and notes of the table
+ (if applicable)
+3.2 Subsection Title
+Make sure that all figures are of high quality and look professional. The texts in the figure must be editable and in Times New Roman. Just like the case of equations and tables, figures should also be mentioned in the preceding paragraph/sentence. Example: 
+Figure 1 shows the…
+(a)                                                           (b)
+Figure 1. Figure caption: component in figure 1 (a) and 
+another component in figure 1 (b) 
+(if applicable)
+3.2.1 Sub-subsection 
+(if applicable)
+Conclusions and Recommendation
+The conclusion should present a summary of the important contributions of the study. Future related works may also be mentioned. Avoid writing your conclusion and recommendation in bullet points; they should be in paragraph form. Lastly, do not cite literature/references here. 
+Acknowledgement 
+This should be placed in a separate paragraph at the end of the text, immediately before the list of references. The acknowledgement of people, grants, funds, etc. should be brief.
+References
+It should be ensured that every reference cited in the text is also present in the reference list. Gray literature, unpublished works or references that are not accessible should not be cited. References to paper “In Press” must mean that the article has been accepted for publication. All citations in the text should refer to: (1) single author: the author’s name (without initials, unless there is ambiguity) and the year of publication; (2) two authors: both authors’ names and the year of publication; (3) Three or more authors: first author’s name followed by “
+et al
+.” and the year of publication. Multiple references should be cited in chronological order. Citations may be made parenthetically or narratively as in these examples: “…as demonstrated (Allan & Jones, 1995). Kramer 
+et al.
+ (2000) have recently shown...”  The list of references should be arranged alphabetically by author’s name. More than one reference from the same author(s) in the same year must be identified by the letters “a”, “b”, “c”, etc., places after the year of publication. The manuscript should be carefully checked to ensure that the spelling of author’s names and dates are exactly the same in the text as in the reference list.  
+Reference to a journal publication:
+Baumann, T., Fruhstorfer, P., Klein, T., & Niessner, R. (2006). Colloid and heavy metal transport at landfill sites in direct contact with ground water. Journal of Water Resources, 40(14), 2776-2786. https://doi.org/10.1016/j.watres.2006.04.049
+Reference to a book:
+Davis, M.L. (2005). Introduction to environmental engineering (3rd ed.). New York, NY: McGraw Hill Inc.
+Reference to a chapter in an edited book: 
+Mettam, G.R., & Adams, L.B. (1999). How to prepare an electronic version of your article. In: B.S. Jones & R.Z. Smith (Eds.), Introduction to the electronic age (pp. 281-304). New York, United States: E-Publishing Inc. 
+Reference to thesis or dissertation:
+Reid, J.O. (2009). Sustainable energy efficiency in households of the Philippines (Dissertation). College of Engineering and Architecture, University of Science and Technology of Southern Philippines, Cagayan de Oro City, Misamis Oriental, Philippines. 
+Reference to a conference proceedings: Weber, D.J., & Hess, W.M. (1985). Simple solar model for irradiance. In E. Bilgen & K.G.T. Hollands (Eds.), Proceedings of ISES World Congress, Montreal, Canada, 123-132.
+Reference to an internet source:
+Dunn, L.E. (2013). Concrete technology manual. Retrieved from http://www.dot.ca.gov/hq/esc/construction/manuals/OSCCompleteManuals/CTM2013.pdf
+Reference to a news article:
+Nazario, D. (2020, November 28). Okra toothpaste, anyone? Manila Bulletin. Retrieved from https://mb.com.ph/2022/04/20/okra-toothpaste-anyone/
+Reference to a software:
+R Core Team. (2014). A language and environment for statistical computing [Computer software]. Vienna, Austria: R Foundation for Statistical Computing.
+Authors may use a reference manager like Mendeley for convenience.
+Reminder
+Although this template is given, authors are still required to read the Information for Authors (IFA) and the Publication Ethics and Malpractice Statement, which can be downloaded from the website. More importantly, the paper should not exceed 30 pages including the Reference section. Please do not forget to attach the certificate of proofreading from professional editors and the letter of intent; these are requirements as stated in the IFA. Otherwise, your paper will not be processed further.

@@ -1,0 +1,14 @@
+{
+  "docx_sha256": "3bc8a5fda2b790331cc2e2fb8634e12cdfe356c91b3178f59642dec8e3470557",
+  "render_engine": "docx-preview 0.3.6 + JSZip 3.10.1 + Playwright Chromium; approximate HTML print, not native Word pagination",
+  "browser_errors": [],
+  "paragraphs": 505,
+  "tables": 9,
+  "hyperlinks": [],
+  "section_xml": "<ns0:sectPr xmlns:ns0=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" xmlns:ns1=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><ns0:headerReference ns1:id=\"rId8\" ns0:type=\"default\" /><ns0:headerReference ns1:id=\"rId9\" ns0:type=\"first\" /><ns0:headerReference ns1:id=\"rId10\" ns0:type=\"even\" /><ns0:footerReference ns1:id=\"rId11\" ns0:type=\"default\" /><ns0:footerReference ns1:id=\"rId12\" ns0:type=\"even\" /><ns0:pgSz ns0:h=\"12962\" ns0:w=\"8641\" ns0:orient=\"portrait\" /><ns0:pgMar ns0:bottom=\"1009\" ns0:top=\"1151\" ns0:left=\"1440\" ns0:right=\"1009\" ns0:header=\"720\" ns0:footer=\"431\" /><ns0:pgNumType ns0:start=\"1\" /><ns0:titlePg ns0:val=\"1\" /></ns0:sectPr>",
+  "render_limitations": [
+    "Word page fields are unsupported in docx-preview; browser PDF omits repeated header/footer while preserving text margins.",
+    "CSS keeps every table together. This is not proof that native Word honors the same page breaks.",
+    "Browser page count may differ from Word."
+  ]
+}

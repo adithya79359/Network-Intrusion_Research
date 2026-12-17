@@ -1,0 +1,449 @@
+Beyond Accuracy: A Cross-Dataset Failure-Mode Audit of Machine 
+Learning-Based Network Intrusion Detection
+Adithya Nayak
+Master of Computer Applications, Manipal Institute of Technology
+Manipal Academy of Higher Education, Manipal, India
+Corresponding author: adithyanayak2004@gmail.com
+Article type
+Original Research Article
+Abstract
+High classification accuracy can conceal poor attack detection when network traffic distributions 
+change. This study audits logistic regression (LR), random forest (RF) and histogram gradient 
+boosting (HGB) using sampled CIC-IDS2017 and CSE-CIC-IDS2018 flows. After conflict, 
+duplicate and cross-year overlap filtering, the external test sets contain 180,955 and 226,367 
+flows, respectively. Three source capture splits are evaluated in each direction. With twelve 
+features and a fixed 0.50 threshold, forward RF achieves 83.66% accuracy, matching the always-
+benign baseline, but only 0.03% attack recall. LR has the largest observed mean F1 at the full-
+feature fixed threshold, although forward recall ranges from 1.30% to 54.82%. Six-feature 
+forward LR achieves 43.38% mean F1 with 18.12% false positives. Reverse LR with a source-
+validation 1% false-positive target yields 2.27% external false positives and 24.20% recall. Full-
+feature LR has the lowest observed p95 latency (0.43–0.53 ms) and serialized size (2.1 KiB). 
+The audit quantifies threshold-dependent detection failure, alert burden and split sensitivity in 
+filtered samples; it does not establish threshold-independent model superiority or operational 
+reliability.
+Keywords
+Network intrusion detection, dataset shift, machine learning, false-positive rate, attack recall, 
+computational efficiency
+Cover-page footnote / acknowledgment
+The author acknowledges the Canadian Institute for Cybersecurity, University of New 
+Brunswick, for the benchmark datasets. ChatGPT (OpenAI) assisted with manuscript drafting 
+and editing, development of experimental code, and organization and interpretation of aggregate 
+outputs. AI assistance does not constitute authorship. The author is responsible for verifying the 
+implementation, data, numerical results, citations and final text.
+
+1. Introduction
+Machine  learning-based  network  intrusion  detection  systems  (NIDS)  classify  
+network flows to identify potentially malicious activity. Their usefulness depends  
+not only on predictive accuracy but also on the proportion of attacks detected, the  
+volume of false alerts and the cost of producing predictions. In an unfamiliar  
+network, differences in traffic, attack composition and feature distributions can  
+invalidate  an  apparently  successful  classifier  (Sommer  and  Paxson,  2010).  
+Accuracy  can  be  particularly  deceptive  when  benign  traffic  dominates  the  
+evaluation set.
+This  study  audits  threshold-dependent  failure  modes  on  sampled  CIC-
+IDS2017  and  CSE-CIC-IDS2018  flows  (Canadian  Institute  for  Cybersecurity, 
+n.d.-a, n.d.-b; Sharafaldin et al., 2018). The audit combines reciprocal transfer, an  
+always-benign  baseline,  conflicting-label  feature-vector  counts,  alert-budget  
+comparisons and full-feature inference measurements. It quantifies whether the  
+reported operating points provide useful detection rather than proposing a new  
+classifier or establishing a deployment-ready system.
+2. Related work
+Sommer and Paxson (2010) discuss the difficulty of transferring closed-world  
+machine learning assumptions to operational intrusion detection. Engelen et al.  
+(2021)  identify  flow-construction  and  labeling  defects  in  CIC-IDS2017,  
+motivating  explicit data-quality  checks.  Cantone  et al.  (2024) examine  cross-
+dataset  generalization,  and  Chua  and  Salam  (2023)  study  machine  learning  
+evaluation  using  successive  intrusion  datasets.  Wang  et  al.  (2024)  address  
+differences in dataset representations. In adjacent malware-classification research,  
+Pendlebury  et  al.  (2019)  demonstrate  how  unrealistic  temporal  and  spatial  
+partitions can bias evaluation.
+Precision–recall  analysis  is  particularly  informative  when  classes  are  
+imbalanced (Saito and Rehmsmeier, 2015). Shanmugam et al. (2025) evaluate  
+imbalance-handling  methods  for  intrusion  detection.  Kılıç  and  Şengül  (2026)  
+evaluate  RF  and  XGBoost  with  SHAP-selected  features  in  transfer  from  
+CICIDS2017 to CSE-CIC-IDS2018; external macro-F1 deteriorates even when  
+accuracy remains high, and feature selection only partly addresses the problem.  
+Arcos-Argudo  et  al.  (2026)  evaluate  regularized  logistic  learning  across  
+CICIDS2017,  UNSW-NB15  and  CIRA-CIC-DoHBrw-2020;  their  experiments  
+show  directional  differences  in  false  alarms  and  missed  detections  when  
+transferring thresholds. Dash and Acken (2026) distinguish model inference time  
+from system-level intrusion detection delay.
+This study provides a reciprocal, replication-oriented audit of thresholded  
+performance under a restricted 12-feature representation. It quantifies the scale of  
+label conflicts, the gap between accuracy and recall, the sensitivity of alert burden  
+
+to  feature  selection  and  operating  thresholds,  and  the  cost  of  full-feature  
+inference.  The  contribution  is  an  empirical  characterization  of  this  sampled  
+protocol, rather than a new detection algorithm or a new general principle.
+3. Research questions
+RQ1.  At  a  fixed  decision  threshold,  how  do  accuracy,  attack  recall  and  F1  
+compare with an always-benign rule in the two cross-year directions?
+RQ2. How do the six- and twelve-feature logistic regression configurations  
+and source-validation operating thresholds change external recall, F1 and false-
+positive rate?
+RQ3.  How  variable  is  fixed-threshold  attack  recall  across  three  source  
+capture splits, and what are the measured inference costs of the three full-feature  
+classifiers?
+These  questions concern  descriptive  outcomes on  the  evaluated  samples.  
+Internal-to-external performance loss, threshold-independent ranking quality and  
+the  computational  savings  from  reducing  the  feature  budget  are  outside  the  
+measured scope of this analysis.
+4. Materials and methods
+4.1 Dataset provenance and sampling
+CIC-IDS2017  and  CSE-CIC-IDS2018  provide  labeled  traffic  collected  in  
+controlled research environments. The 2017 evaluation used all eight CSV files  
+from the MachineLearningCSV archive distributed through the bencorn mirror  
+(revision 811c007). The archive SHA-256 matched the checksum published by  
+the mirror and extracted files matched the archive contents. No independently  
+published original checksum was available,  so identity with the  original CIC  
+release is not established. The official CIC source is listed in the references.
+The 2018 evaluation used ten daily CSV files from the official AWS Open  
+Data distribution (Amazon Web Services, n.d.). Each file was divided into 48  
+equal byte ranges; one seeded, randomly positioned 320 KiB window per range  
+supplied complete rows. This initial sampling yielded 446,666 rows including  
+seven repeated headers. Up to 30,000 valid rows were then sampled uniformly  
+within each available input file in both years. Thus the 2018 sample is not a  
+simple random sample of the complete corpus; short-lived attack activity may be  
+underrepresented. The 2017 archive contained 2,830,743 rows before sampling.
+4.2 Feature schema and data cleaning
+The binary task maps benign labels to 0 and recognized attack labels to 1. The  
+pipeline  excludes  IP  addresses,  ports,  timestamps,  flow  identifiers  and  attack 
+names  from  predictors.  The  common  representation  contains  12  candidate  
+numerical  flow  features.  Column  aliases  harmonize  corresponding  names;  
+expected units follow the flow-feature conventions. Equivalence of the extracted  
+
+measurements  across  releases  is  an  assumption  of  the  harmonization,  not  
+independently established by the aggregate experiment.
+Table 1. Common candidate feature schema.
+Feature family Features Nominal unit
+Duration Flow duration µs
+Packet counts Forward packets; backward packets Packets
+Byte totals Forward bytes; backward bytes Bytes
+Directional 
+lengths
+Forward mean packet length; backward mean packet length Bytes
+Inter-arrival time 
+(IAT)
+Flow IAT mean; flow IAT standard deviation; forward IAT 
+mean; backward IAT mean
+µs
+Packet length Mean packet length Bytes
+The preprocessing protocol rejects repeated headers and unrecognized labels,  
+converts unparseable and infinite feature values to missing values, and removes  
+records without usable features. Within each year, all rows with an identical 12-
+feature vector and contradictory binary labels are discarded. Remaining identical  
+vectors  are  reduced  to  a  single  representative.  Finally,  749  feature  vectors  
+occurring in both years are excluded from each external test set. This overlap  
+exclusion uses feature identity rather than model performance; the earlier within-
+year conflict filter uses labels and therefore changes the target population. It is not  
+a simulation of deployment on unfiltered traffic.
+Table 2. Data preparation counts and class support.
+Stage 2017 2018
+Rows read 2,830,743 446,666
+Rows sampled 240,000 300,000
+Conflicting-label rows removed 19,896 52,736
+Duplicate rows removed 38,400 20,148
+Cleaned rows 181,704 227,116
+Cross-year overlap removed 749 749
+External test flows 180,955 226,367
+Attack flows 26,920 36,989
+Benign flows 154,035 189,378
+Attack prevalence 14.88% 16.34%
+Conflict removal accounts for 8.29% of sampled 2017 rows and 17.58% of  
+sampled 2018 rows. Conflict and duplicate removal together exclude 24.29% of  
+the sampled records in each year (rounded). A restricted numerical representation  
+can map distinct benign and malicious flows to the same vector; erroneous labels  
+are another possible explanation. Filtering these vectors selects cases that are  
+
+more separable in the recorded features and changes the evaluation population. It  
+does not establish which explanation is correct or quantify how much filtering  
+affects  model  performance.  Four  cleaned  2017  rows  retain  a  negative  
+measurement;  none  remains  in  2018.  Sensitivity  to  retaining  conflicts  and  to 
+excluding negative measurements has not been measured.
+4.3 Source splits and learning procedure
+For each direction, source capture files are partitioned into training, validation and 
+internal holdout groups with seeds 42, 43 and 44. The other year is evaluated  
+externally after overlap filtering. Median imputation, scaling and feature selection  
+are fitted on source training data; the validation set is used for threshold selection.  
+All  three  training  splits  reuse  the  same  external  test  flows.  The  archived  
+implementation defines groups using capture dates or weekday names and applies  
+group-disjoint splitting, targeting approximately 60%, 20% and 20% of source  
+groups. Exact realized day assignments are not established by the experiment  
+record;  therefore  the  analysis  claims  capture-file  grouping  rather  than  
+independently verified day-level isolation.
+The  feature-ranking  procedure  uses  mutual  information  computed  on  
+imputed  source  training  features.  The  six  highest-ranked  features  form  the  
+compact  configuration,  and  all  twelve  form  the  reference  configuration.  The  
+imputer and scaler are then fitted within the selected-feature pipeline. No external  
+labels are used to tune model parameters or thresholds under this protocol.
+Table 3. Model configuration in the archived implementation.
+Model Configuration
+Logistic regression (LR) L2 penalty; C = 1; maximum 500 iterations; balanced class weights.
+Random forest (RF) 80 trees; maximum depth 12; minimum leaf size 5; balanced class 
+weights; n_jobs = 1.
+Histogram gradient 
+boosting (HGB)
+100 iterations; maximum 15 leaves; no explicit class weighting.
+The classifiers use scikit-learn (Pedregosa et al., 2011). Fixed configurations  
+avoid a target-dependent search, but the different weighting schemes and lack of  
+source-only hyperparameter optimization prevent a controlled comparison of the  
+best attainable performance of each model family. Table 3 specifies the archived  
+implementation settings; a run-level configuration manifest is needed to establish  
+that they match the recorded evaluation.
+4.4 Operating thresholds and metrics
+For a model score s(x), an alert is raised when s(x) ≥ τ. The fixed threshold is τ =  
+0.50. The alternate rule selects the source-validation threshold that maximizes  
+empirical recall subject to a false-positive rate (FPR) of at most 1%; if positive  
+recall is infeasible, the implementation permits a no-alert threshold. The selected  
+
+threshold is frozen before external evaluation. This empirical constraint is not a  
+guarantee on an unseen distribution.
+Let TP and TN denote true-positive and true-negative counts, and FP and FN  
+denote false-positive and false-negative counts. Accuracy = (TP + TN)/(TP + TN  
++ FP + FN); recall = TP/(TP + FN); precision = TP/(TP + FP); F1 = 2TP/(2TP +  
+FP + FN); and FPR = FP/(FP + TN). An always-benign classifier has zero recall  
+and FPR and accuracy equal to the benign proportion. Precision and F1 are set to  
+zero  when  no  positive  predictions  are  made,  following  the  implementation  
+convention.  Balanced  accuracy  is  the  mean  of  recall  and  specificity,  where  
+specificity = 1 − FPR.
+Metrics are averaged separately over three source splits. The arithmetic mean 
+of  F1  need  not  equal  F1  computed  from  mean  precision  and  recall.  Recall  
+dispersion  is  summarized  by  sample  standard  deviation  (SD)  and  range  in  
+percentage  points  (pp);  these  describe  variability  across  the  three  splits,  not  
+independent-sample confidence intervals.
+4.5 Inference measurement
+The evaluation used Windows 11, Python 3.13.5 and scikit-learn 1.8.0. Single-
+flow p95 latency is based on 100 warmed prediction calls; batch throughput uses  
+20 calls of 512 flows. Timings include preprocessing and prediction, but exclude  
+flow extraction, packet capture, file loading and network/API overhead. Serialized 
+pipeline  size  is  measured  in  KiB,  not  peak  resident  memory.  The  archived  
+experiment code uses a one-thread limit and configures RF with one worker. The  
+execution machine’s CPU, RAM and effective threadpool state are not recorded  
+in the aggregate experimental record. Thus reported timing is descriptive of the  
+tested machine, not a controlled hardware benchmark.
+5. Results
+5.1 External performance and majority-class baseline (RQ1)
+The  sampled  benchmark  experiment  generated  144  metric  records.  The  
+experimental  summary  records  successful  count  checks  for  these  records  and 
+reproduction of 36 external confusion  matrices after reloading 18 full-feature  
+models. The following tables present the recorded aggregate metrics. Synthetic  
+tests  assess  software  execution  only  and  are  excluded  from  the  benchmark  
+findings.
+
+Table 4. External performance at threshold 0.50, 12 features (mean %, three splits).
+Train → test Model Acc. Recall Prec. F1 FPR
+17 → 18 LR 81.47 35.69 35.23 32.31 9.59
+17 → 18 RF 83.66 0.03 36.65 0.05 0.01
+17 → 18 HGB 83.32 0.10 11.19 0.19 0.43
+18 → 17 LR 52.14 57.57 18.67 27.43 48.81
+18 → 17 RF 83.61 2.63 17.61 4.58 2.24
+18 → 17 HGB 83.74 2.62 17.94 4.21 2.08
+The 2018 target contains 36,989 attacks in 226,367 flows; predicting every  
+flow as benign achieves 83.66% accuracy. On the 2017 target, 26,920 of 180,955  
+flows  are  malicious  and  the  corresponding  baseline  is  85.12%.  In  forward  
+transfer, RF reaches 83.66% accuracy but only 0.03% mean recall; its mean F1 is  
+0.05%. HGB detects only 0.10% of attacks at the same threshold. In reverse  
+transfer,  neither  tree  ensemble  exceeds  2.63%  mean  recall.  These  models  
+approach majority-class accuracy while producing few correct attack detections.
+LR  has  the  largest  mean  F1  among  the  three  reported  full-feature  
+configurations  at  threshold  0.50  in  both  directions  (32.31%  and  27.43%).  Its 
+corresponding false-positive rates are 9.59% and 48.81%. This is an operating-
+point comparison; it does not rank models by score discrimination, calibration or  
+expected performance on another sample.
+Figure 1. Accuracy and attack recall at threshold 0.50 for twelve features. Dashed baselines  
+are 83.66% (2018 target) and 85.12% (2017 target), calculated from the benign-flow counts.
+Balanced  accuracy  derived  from  the  rounded  mean  recall  and  FPR  is  
+approximately  63.05%  for  forward  LR  and  54.38%  for  reverse  LR.  The  
+corresponding  RF  values  are  50.01%  and  50.20%;  HGB  yields  49.84%  and  
+50.27%. These values expose the weakness of the reported tree-model operating  
+
+points  despite  high  raw  accuracy.  In  operational  terms,  forward  RF  misses  
+approximately 999.7 of every 1,000 attack flows, while reverse LR generates  
+approximately 488 false alerts per 1,000 benign flows. These are normalized rates  
+derived from the rounded means, not independently measured event counts.
+5.2 Feature budget and threshold effects (RQ2)
+Table 5. Logistic regression feature and threshold comparison (mean %, three splits). Val. =  
+source-validation FPR rule.
+Direction k Rule Acc. Recall Prec. F1 FPR
+17 → 18 12 0.50 81.47 35.69 35.23 32.31 9.59
+17 → 18 6 0.50 77.19 53.23 36.87 43.38 18.12
+17 → 18 12 Val. 83.48 0.66 18.59 1.27 0.34
+17 → 18 6 Val. 83.70 0.25 30.00 0.50 0.01
+18 → 17 12 0.50 52.14 57.57 18.67 27.43 48.81
+18 → 17 6 0.50 49.19 54.48 16.32 24.86 51.74
+18 → 17 12 Val. 86.79 24.20 43.48 30.96 2.27
+18 → 17 6 Val. 85.45 10.86 18.55 13.70 1.51
+For forward LR at 0.50, feature reduction increases mean recall from 35.69% to  
+53.23% (+17.54 pp) and F1 from 32.31% to 43.38% (+11.07 pp), while FPR  
+increases from 9.59% to 18.12% (+8.53 pp, calculated from rounded means). In  
+reverse transfer, the same feature reduction lowers F1 from 27.43% to 24.86%  
+and increases FPR from 48.81% to 51.74%. Compact features therefore do not  
+yield a consistent performance improvement.
+The source-validation threshold reduces external false positives for LR but  
+also  substantially  reduces  recall.  With  twelve  features,  forward  FPR  falls  to  
+0.34% and recall to 0.66%. In reverse transfer, FPR falls to 2.27% but exceeds the 
+1%  source  target,  while  recall  falls  to  24.20%.  The  reverse  twelve-feature  
+validation rule achieves 86.79% accuracy but misses approximately 75.8% of  
+attacks. The largest mean F1 in Table 5, 43.38%, occurs for six-feature forward  
+LR  at  the  fixed  threshold.  Because  configurations  are  compared  on  reused  
+external test flows, a new holdout is required to validate a chosen setting.
+
+Figure 2. External recall and FPR for logistic regression. Labels identify the feature count  
+and threshold rule.
+5.3 Source-split sensitivity and inference cost (RQ3)
+Table 6. Recall by seed (%, 12 features, threshold 0.50); descriptive sample SD and range in  
+pp.
+Direction Model 42 43 44 SD Range
+17 → 18 LR 54.82 1.30 50.94 29.84 53.52
+17 → 18 RF 0.06 0.00 0.02 0.03 0.06
+17 → 18 HGB 0.08 0.01 0.20 0.10 0.19
+18 → 17 LR 61.83 32.66 78.22 23.08 45.56
+18 → 17 RF 2.81 1.26 3.83 1.29 2.57
+18 → 17 HGB 0.18 1.97 5.69 2.81 5.51
+Forward LR recall spans 1.30%–54.82%, and reverse LR spans 32.66%–78.22%.  
+In  the  forward  direction,  seed  42  contains  837  attacks  among  93,434  source 
+training flows (0.90%), whereas seed 43 contains 17,458 attacks among 85,936  
+flows (20.31%). The composition of source captures and the diversity of attacks  
+plausibly influence sensitivity, but these aggregate values do not establish a causal 
+relationship.  Three  overlapping  training  splits  evaluated  on  the  same  target  
+sample do not establish statistically reliable rankings.
+
+Table 7. Full-feature inference costs (mean over three splits, fixed threshold).
+Direction Model p95 (ms) Batch flows/s Size (KiB)
+17 → 18 LR 0.53 1,947,319 2.1
+17 → 18 RF 4.58 106,233 1,030.9
+17 → 18 HGB 1.03 108,083 178.8
+18 → 17 LR 0.43 1,665,263 2.1
+18 → 17 RF 5.12 82,301 7,257.5
+18 → 17 HGB 1.06 115,952 199.4
+LR has the smallest measured serialized full-feature pipeline (2.1 KiB) and  
+the  lowest measured  p95  single-flow  latency  (0.43–0.53  ms).  RF size  differs  
+markedly  between  directions,  from  1,030.9  to  7,257.5  KiB,  illustrating  
+dependence on the fitted trees. Batch throughput measures vectorized execution  
+and is not the reciprocal of single-flow p95. No compact-model latency or size  
+result is reported, so a computational benefit from six-feature reduction cannot be  
+inferred. The timing boundary excludes system-level delay (Dash and Acken,  
+2026).
+6. Discussion and limitations
+The audit identifies three practical failure modes: majority-class accuracy can  
+conceal a near-complete detection collapse; an operating threshold calibrated on  
+source  traffic  may  violate  its  false-positive  budget  on  target  traffic;  and  the  
+observed recall can be  highly sensitive  to  source  capture  composition.  These  
+findings are consistent with Cantone et al. (2024), Kılıç and Şengül (2026) and  
+Arcos-Argudo  et  al.  (2026).  The  value  of  the  present  audit  is  the  joint  
+quantification of these outcomes alongside conflict removal and model cost under  
+the specific sampled protocol, not the novelty of the general phenomenon.
+The tree ensembles’ near-zero recall at 0.50 does not establish poor ranking  
+ability. Score calibration, imbalance and a poorly transferred decision threshold  
+remain competing explanations. Average precision, ROC-AUC and precision–
+recall curves require the per-flow scores; the recorded aggregate metrics do not  
+contain those scores. Internal holdout AP and F1 are likewise not reported, so an  
+internal-to-external generalization gap is not quantified. A follow-up experiment  
+should compare score ranking and operating points on the same samples, and then  
+evaluate  source-only  tuning  and  matched  weighting  controls  on  independent  
+target captures. No threshold-independent model superiority is asserted.
+Data validity is constrained by the unofficial 2017 archive, the 2018 byte-
+window sampling design, the use of a small shared feature set, and substantial  
+label-conflict and duplicate exclusion. The label-conflict filter can remove cases  
+precisely where the representation fails to distinguish attacks from benign traffic.  
+An informative sensitivity test would hold the fitted models and thresholds fixed  
+and  restore  conflicting-label  target  rows  while  maintaining  the  same  source-
+
+overlap rule; the comparison would isolate the change in test composition, not the  
+effect of retraining. This test has not been executed on the benchmark samples.  
+Feature-unit equivalence, near-duplicate independence and exact day partitions  
+remain  limitations  of  the  recorded  experiment.  No  claim  is  made  for  live  
+monitoring, novel attack detection or automatic mitigation.
+The experiment measures offline classification and model inference only. It  
+does not measure memory usage during execution or attack-to-alert latency. A  
+deployment-oriented study would additionally measure peak resident memory,  
+feature  extraction  and  end-to-end  processing  on  specified  hardware.  An  
+independent  later  capture  should  be  reserved  before  any  model  or  threshold  
+selection. The same target observations must not serve both exploratory selection  
+and final confirmation.
+7. Conclusion
+The sampled cross-year experiments expose severe threshold-dependent detection  
+failures  concealed  by  overall  accuracy.  At  threshold  0.50,  twelve-feature  RF  
+matches the 2018 benign-only accuracy with 0.03% attack recall. LR has higher  
+observed  mean  F1  at  the  reported  operating  points  and  lower  full-feature  
+inference cost, but its recall is sensitive to source splits and its false alarms can be  
+excessive.  Feature  reduction  and  source-validation  thresholding  change  the  
+recall–false-alarm  trade-off  without  consistently  improving  it.  No  tested  
+configuration  establishes dependable  alerting.  The  findings support evaluation  
+against majority-class baselines, explicit false-alarm and missed-attack reporting,  
+and transparent data-quality audits. Score-level analysis, matched weighting and  
+tuning controls, compact-model timing, conflict-filter sensitivity and independent  
+external validation are necessary extensions.
+Data and code availability
+The dataset descriptions and official AWS distribution are cited below. The 2017  
+archive was obtained from the bencorn/CICIDS2017 mirror, revision 811c007  
+(https://huggingface.co/datasets/bencorn/CICIDS2017/tree/811c007f08d693a8a8b
+4226c197c138391806ce6). Aggregate results are reported in Tables 2 and 4–7.  
+The  exact  sampled  inputs,  per-flow  scores  and  realized  split  manifest  of  the 
+reported experiment are not available for independent replication. Redistribution  
+of benchmark samples must comply with the dataset terms.
+Ethical considerations
+The study concerns offline analysis of publicly distributed benchmark traffic from  
+controlled  environments;  no  live  network  scanning,  attack  generation,  or  
+collection of private user traffic is part of this evaluation. Operational use would  
+require  authorization,  privacy  safeguards  and  human  oversight.  Institutional  
+review requirements, if applicable, are subject to institutional determination.
+
+References
+Amazon Web Services (n.d.). A Realistic Cyber Defense Dataset (CSE-CIC-
+IDS2018). Registry of Open Data on AWS. https://registry.opendata.aws/cse-
+cic-ids2018/
+Arcos-Argudo, M., Bojorque, R., and Ortiz, M. (2026). Numerically stabilized 
+regularized learning for intrusion detection: Conditioning, scaling, and cross-
+dataset transfer analysis. Mathematics, 14(15), 2687. 
+https://doi.org/10.3390/math14152687
+Canadian Institute for Cybersecurity (n.d.-a). Intrusion Detection Evaluation 
+Dataset (CIC-IDS2017). University of New Brunswick. 
+https://www.unb.ca/cic/datasets/ids-2017.html
+Canadian Institute for Cybersecurity (n.d.-b). A Realistic Cyber Defense Dataset 
+(CSE-CIC-IDS2018). University of New Brunswick. 
+https://www.unb.ca/cic/datasets/ids-2018.html
+Cantone, M., Marrocco, C., and Bria, A. (2024). Machine learning in network 
+intrusion detection: A cross-dataset generalization study. IEEE Access, 12, 
+144489–144508. https://doi.org/10.1109/ACCESS.2024.3472907
+Chua, T.-H., and Salam, I. (2023). Evaluation of machine learning algorithms in 
+network-based intrusion detection using progressive dataset. Symmetry, 15(6), 
+1251. https://doi.org/10.3390/sym15061251
+Dash, S., and Acken, J. M. (2026). Intrusion detection latency: The neglected 
+metric. Cybersecurity, 9, 144. https://doi.org/10.1186/s42400-026-00574-7
+Engelen, G., Rimmer, V., and Joosen, W. (2021). Troubleshooting an intrusion 
+detection dataset: The CICIDS2017 case study. Proceedings of the IEEE 
+Security and Privacy Workshops, 7–12. 
+https://doi.org/10.1109/SPW53761.2021.00009
+Kılıç, C., and Şengül, G. (2026). SHAP-guided feature selection for cross-dataset 
+generalization in network intrusion detection systems. IEEE Access, 14, 
+90926–90936. https://doi.org/10.1109/ACCESS.2026.3703481
+Pedregosa, F., Varoquaux, G., Gramfort, A., Michel, V., Thirion, B., Grisel, O., 
+Blondel, M., Prettenhofer, P., Weiss, R., Dubourg, V., Vanderplas, J., Passos, 
+A., Cournapeau, D., Brucher, M., Perrot, M., and Duchesnay, É. (2011). 
+Scikit-learn: Machine learning in Python. Journal of Machine Learning 
+Research, 12, 2825–2830. https://www.jmlr.org/papers/v12/pedregosa11a.html
+
+Pendlebury, F., Pierazzi, F., Jordaney, R., Kinder, J., and Cavallaro, L. (2019). 
+TESSERACT: Eliminating experimental bias in malware classification across 
+space and time. Proceedings of the 28th USENIX Security Symposium, 729–
+746. 
+https://www.usenix.org/conference/usenixsecurity19/presentation/pendlebury
+Saito, T., and Rehmsmeier, M. (2015). The precision-recall plot is more 
+informative than the ROC plot when evaluating binary classifiers on 
+imbalanced datasets. PLOS ONE, 10(3), e0118432. 
+https://doi.org/10.1371/journal.pone.0118432
+Shanmugam, V., Razavi-Far, R., and Hallaji, E. (2025). Addressing class 
+imbalance in intrusion detection: A comprehensive evaluation of machine 
+learning approaches. Electronics, 14(1), 69. 
+https://doi.org/10.3390/electronics14010069
+Sharafaldin, I., Lashkari, A. H., and Ghorbani, A. A. (2018). Toward generating a 
+new intrusion detection dataset and intrusion traffic characterization. 
+Proceedings of the 4th International Conference on Information Systems 
+Security and Privacy, 108–116. https://doi.org/10.5220/0006639801080116
+Sommer, R., and Paxson, V. (2010). Outside the closed world: On using machine 
+learning for network intrusion detection. Proceedings of the IEEE Symposium 
+on Security and Privacy, 305–316. https://doi.org/10.1109/SP.2010.25
+Wang, M., Yang, N., Guo, Y., and Weng, N. (2024). Learn-IDS: Bridging gaps 
+between datasets and learning-based network intrusion detection. Electronics, 
+13(6), 1072. https://doi.org/10.3390/electronics13061072

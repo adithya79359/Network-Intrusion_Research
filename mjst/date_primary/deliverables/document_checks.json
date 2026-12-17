@@ -1,0 +1,9 @@
+{
+  "template_hash_unchanged": true,
+  "preserve_only_parts_unchanged": true,
+  "blind_identity_check": true,
+  "tables_4_7_cant_split_and_keep_next": true,
+  "word_field_refresh": "updateFields enabled; refresh in Word",
+  "pdf_layout": "Separately typeset reading copy; not a native Word rendering.",
+  "docx_visual_verification": "Pending alternate render; Word/LibreOffice is unavailable in this runtime."
+}

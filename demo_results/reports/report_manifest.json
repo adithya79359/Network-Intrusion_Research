@@ -1,0 +1,9 @@
+{
+  "source_hashes": {
+    "metrics.csv": "e55a3103547b98d7033e4e413ecfb3db5862aa860a9d8e5746b3b9e5587c3801",
+    "metadata.json": "be52fc0eeb10022a816ec5964e0d246ae5ff4550676b8812a8ef903559c3401d"
+  },
+  "k": 12,
+  "operating_point": "fixed",
+  "scenario": "external"
+}

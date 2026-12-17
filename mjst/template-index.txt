@@ -1,0 +1,74 @@
+1 Title of the Manuscript
+3 Author’s Name1, Author’s Name2, and Corresponding Author’s Name3*
+4 1Name of the Department or College
+5 2Name of the Department or College
+6 Name of the University/Institution
+7 City, Postal Code, Country
+9 3Name of the Department or College
+10 Name of the University/Institution
+11 City, Postal Code, Country
+12 *corresponding.author’s.emailaddress@school.edu.ph
+15 Date received: 
+16 Revision accepted: 
+18 Abstract
+20 A concise and factual abstract is required. The abstract should state briefly the research problem/g
+22 Keywords: only, choose, five, meaningful keywords, and arrange them alphabetically 
+23                   
+25 Introduction
+27 This section should provide a clear statement of the problem, sufficient background information to s
+28  
+29 In the first paragraph, start with the issue/problem/importance that prompted the conduct of the stu
+30  
+31 In the succeeding paragraphs, proceed with a review of extant literature about the issue or problem:
+32  
+33 In the last paragraph, gradually transition to your study objectives, which hope to fill in the iden
+37 Methodology
+39 This should be concise but provide sufficient detail to allow the work to be repeated by others. How
+41 2.1 Subsection Title
+43 The study protocol number, and the name of issuing Institutional Ethics Committee and Institutional 
+45 2.2 Subsection Title
+47 All equipment used must be stated along with their make and model, manufacturer, and country of orig
+49 2.3 Subsection Title
+51 All equations should be cited in the Methodology and not somewhere else (i.e., Results and Discussio
+53                                          (1)        
+55 where Do is the diameter of the driver (motor); Da = diameter of the driven shaft (machine); No is t
+57 2.3.1 Sub-subsection (if applicable)
+58 Results and Discussion
+60 Results should be presented in a logical sequence in the text, tables, graphs and figures; repetitiv
+62 3.1 Subsection Title
+64 When including tables and figures, they should be mentioned in the preceding paragraph/sentence just
+66 Table 1. Table title
+68 Legends and notes of the table (if applicable)
+70 3.2 Subsection Title
+72 Make sure that all figures are of high quality and look professional. The texts in the figure must b
+73 (a)                                                           (b)
+75 Figure 1. Figure caption: component in figure 1 (a) and 
+76 another component in figure 1 (b) (if applicable)
+78 3.2.1 Sub-subsection (if applicable)
+79 Conclusions and Recommendation
+81 The conclusion should present a summary of the important contributions of the study. Future related 
+85 Acknowledgement 
+87 This should be placed in a separate paragraph at the end of the text, immediately before the list of
+91 References
+93 It should be ensured that every reference cited in the text is also present in the reference list. G
+94 Reference to a journal publication:
+95 Baumann, T., Fruhstorfer, P., Klein, T., & Niessner, R. (2006). Colloid and heavy metal transport at
+97 Reference to a book:
+98 Davis, M.L. (2005). Introduction to environmental engineering (3rd ed.). New York, NY: McGraw Hill I
+100 Reference to a chapter in an edited book: 
+101 Mettam, G.R., & Adams, L.B. (1999). How to prepare an electronic version of your article. In: B.S. J
+103 Reference to thesis or dissertation:
+104 Reid, J.O. (2009). Sustainable energy efficiency in households of the Philippines (Dissertation). Co
+106 Reference to a conference proceedings: Weber, D.J., & Hess, W.M. (1985). Simple solar model for irra
+108 Reference to an internet source:
+109 Dunn, L.E. (2013). Concrete technology manual. Retrieved from http://www.dot.ca.gov/hq/esc/construct
+111 Reference to a news article:
+112 Nazario, D. (2020, November 28). Okra toothpaste, anyone? Manila Bulletin. Retrieved from https://mb
+114 Reference to a software:
+115 R Core Team. (2014). A language and environment for statistical computing [Computer software]. Vienn
+117 Authors may use a reference manager like Mendeley for convenience.
+119 Reminder
+120 Although this template is given, authors are still required to read the Information for Authors (IFA
+FEATURES {'sdt': 0, 'hyperlink': 1, 'drawing': 8, 'pict': 0, 'fldSimple': 0, 'instrText': 0, 'bookmarkStart': 1, 'commentRangeStart': 0, 'footnoteReference': 0}
+TABLES [('word/document.xml:/w:document/w:body/w:tbl[1]', {'tblStyle': {'val': 'Table1'}, 'tblW': {'w': '6192.0', 'type': 'dxa'}, 'jc': {'val': 'left'}, 'tblBorders': {'top': {'color': '000000', 'space': '0', 'sz': '6', 'val': 'single'}, 'left': {'color': '000000', 'space': '0', 'sz': '0', 'val': 'nil'}, 'bottom': {'color': '000000', 'space': '0', 'sz': '6', 'val': 'single'}, 'right': {'color': '000000', 'space': '0', 'sz': '0', 'val': 'nil'}, 'insideH': {'color': '000000', 'space': '0', 'sz': '0', 'val': 'nil'}, 'insideV': {'color': '000000', 'space': '0', 'sz': '0', 'val': 'nil'}}, 'tblLayout': {'type': 'fixed'}, 'tblLook': {'val': '0400'}}, {'gridCol': {'w': '2064'}, 'tblGridChange': {'tblGrid': {'gridCol': {'w': '2064'}}}})]
+PARTS 21

@@ -1,0 +1,116 @@
+{
+  "input": "D:\\3MIT\\ids_research\\mjst\\MJST_Submission_Template_2026.docx",
+  "fonts_by_char_count": {
+    "Times New Roman": 8417,
+    "Bodoni": 23
+  },
+  "direct_run_formatting_runs": 107,
+  "direct_paragraph_formatting_paragraphs": 122,
+  "heading_like_paragraphs_not_heading_style": [
+    {
+      "para_index": 1,
+      "text": "Title of the Manuscript",
+      "style": "normal"
+    },
+    {
+      "para_index": 18,
+      "text": "Abstract",
+      "style": "normal"
+    },
+    {
+      "para_index": 25,
+      "text": "Introduction",
+      "style": "normal"
+    },
+    {
+      "para_index": 37,
+      "text": "Methodology",
+      "style": "normal"
+    },
+    {
+      "para_index": 58,
+      "text": "Results and Discussion",
+      "style": "normal"
+    },
+    {
+      "para_index": 79,
+      "text": "Conclusions and Recommendation",
+      "style": "normal"
+    },
+    {
+      "para_index": 85,
+      "text": "Acknowledgement ",
+      "style": "normal"
+    },
+    {
+      "para_index": 91,
+      "text": "References",
+      "style": "normal"
+    },
+    {
+      "para_index": 119,
+      "text": "Reminder",
+      "style": "normal"
+    }
+  ],
+  "examples": {
+    "direct_paragraph_formatting": [
+      {
+        "para_index": 1,
+        "text": "Title of the Manuscript",
+        "style": "normal"
+      },
+      {
+        "para_index": 2,
+        "text": "",
+        "style": "normal"
+      },
+      {
+        "para_index": 3,
+        "text": "Author\u2019s Name1, Author\u2019s Name2, and Corresponding Author\u2019s Name3*",
+        "style": "normal"
+      },
+      {
+        "para_index": 4,
+        "text": "1Name of the Department or College",
+        "style": "normal"
+      },
+      {
+        "para_index": 5,
+        "text": "2Name of the Department or College",
+        "style": "normal"
+      }
+    ],
+    "direct_run_formatting": [
+      {
+        "para_index": 1,
+        "run_text": "Title of the Manuscript",
+        "style": "normal"
+      },
+      {
+        "para_index": 3,
+        "run_text": "Author\u2019s Name",
+        "style": "normal"
+      },
+      {
+        "para_index": 3,
+        "run_text": "1",
+        "style": "normal"
+      },
+      {
+        "para_index": 3,
+        "run_text": ", Author\u2019s Name",
+        "style": "normal"
+      },
+      {
+        "para_index": 3,
+        "run_text": "2",
+        "style": "normal"
+      }
+    ]
+  },
+  "notes": [
+    "Direct formatting is not always wrong, but it often causes inconsistent output when templates change.",
+    "Heading-like paragraphs not using Heading styles can break TOC and accessibility."
+  ]
+}

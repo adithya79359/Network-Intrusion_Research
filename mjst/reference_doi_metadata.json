@@ -1,0 +1,900 @@
+[
+  {
+    "DOI": "10.1109/access.2026.3703481",
+    "title": [
+      "SHAP-Guided Feature Selection for Cross-Dataset Generalization in Network Intrusion Detection Systems"
+    ],
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0009-0007-4567-3216",
+        "authenticated-orcid": false,
+        "given": "Can",
+        "family": "Kılıç",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Department of Software Engineering, At&#x0131;l&#x0131;m University, Ankara, T&#x00FC;rkiye"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0003-2273-4411",
+        "authenticated-orcid": false,
+        "given": "Gökhan",
+        "family": "Şengül",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Computer Engineering, At&#x0131;l&#x0131;m University, Ankara, T&#x00FC;rkiye"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "container-title": [
+      "IEEE Access"
+    ],
+    "volume": "14",
+    "issue": null,
+    "page": "90926-90936",
+    "article-number": null,
+    "update-to": null,
+    "updated-by": null,
+    "relation": {},
+    "URL": "https://doi.org/10.1109/access.2026.3703481"
+  },
+  {
+    "DOI": "10.3390/math14152687",
+    "title": [
+      "Numerically Stabilized Regularized Learning for Intrusion Detection: Conditioning, Scaling, and Cross-Dataset Transfer Analysis"
+    ],
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0000-0002-7056-8588",
+        "authenticated-orcid": false,
+        "given": "Miguel",
+        "family": "Arcos-Argudo",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Department of Advanced Computing and Data Research Group, Universidad Politécnica Salesiana, Campus El Vecino, Turuhuayco Ave. 3-69, Cuenca 010102, Ecuador"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-6045-8692",
+        "authenticated-orcid": false,
+        "given": "Rodolfo",
+        "family": "Bojorque",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Advanced Computing and Data Research Group, Universidad Politécnica Salesiana, Campus El Vecino, Turuhuayco Ave. 3-69, Cuenca 010102, Ecuador"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-5324-0759",
+        "authenticated-orcid": false,
+        "given": "Mauricio",
+        "family": "Ortiz",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Advanced Computing and Data Research Group, Universidad Politécnica Salesiana, Campus El Vecino, Turuhuayco Ave. 3-69, Cuenca 010102, Ecuador"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          2026,
+          7,
+          25
+        ]
+      ]
+    },
+    "container-title": [
+      "Mathematics"
+    ],
+    "volume": "14",
+    "issue": "15",
+    "page": "2687",
+    "article-number": null,
+    "update-to": null,
+    "updated-by": null,
+    "relation": {},
+    "URL": "https://doi.org/10.3390/math14152687"
+  },
+  {
+    "DOI": "10.1186/s42400-026-00574-7",
+    "title": [
+      "Intrusion detection latency: the neglected metric"
+    ],
+    "author": [
+      {
+        "given": "Sandhyarani",
+        "family": "Dash",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "John M.",
+        "family": "Acken",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          2026,
+          3,
+          25
+        ]
+      ]
+    },
+    "container-title": [
+      "Cybersecurity"
+    ],
+    "volume": "9",
+    "issue": "1",
+    "page": null,
+    "article-number": "144",
+    "update-to": null,
+    "updated-by": null,
+    "relation": {},
+    "URL": "https://doi.org/10.1186/s42400-026-00574-7"
+  },
+  {
+    "DOI": "10.1109/access.2024.3472907",
+    "title": [
+      "Machine Learning in Network Intrusion Detection: A Cross-Dataset Generalization Study"
+    ],
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0000-0002-6225-6680",
+        "authenticated-orcid": false,
+        "given": "Marco",
+        "family": "Cantone",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Department of Electrical and Information Engineering, University of Cassino and Southern Latium, Cassino, Italy"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0003-0840-7350",
+        "authenticated-orcid": false,
+        "given": "Claudio",
+        "family": "Marrocco",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Electrical and Information Engineering, University of Cassino and Southern Latium, Cassino, Italy"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-2895-6544",
+        "authenticated-orcid": false,
+        "given": "Alessandro",
+        "family": "Bria",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Electrical and Information Engineering, University of Cassino and Southern Latium, Cassino, Italy"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "container-title": [
+      "IEEE Access"
+    ],
+    "volume": "12",
+    "issue": null,
+    "page": "144489-144508",
+    "article-number": null,
+    "update-to": null,
+    "updated-by": null,
+    "relation": {},
+    "URL": "https://doi.org/10.1109/access.2024.3472907"
+  },
+  {
+    "DOI": "10.3390/sym15061251",
+    "title": [
+      "Evaluation of Machine Learning Algorithms in Network-Based Intrusion Detection Using Progressive Dataset"
+    ],
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0000-0002-9331-3721",
+        "authenticated-orcid": false,
+        "given": "Tuan-Hong",
+        "family": "Chua",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "School of Computing and Data Science, Xiamen University Malaysia, Sepang 43900, Malaysia"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0003-1395-4623",
+        "authenticated-orcid": false,
+        "given": "Iftekhar",
+        "family": "Salam",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "School of Computing and Data Science, Xiamen University Malaysia, Sepang 43900, Malaysia"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          2023,
+          6,
+          13
+        ]
+      ]
+    },
+    "container-title": [
+      "Symmetry"
+    ],
+    "volume": "15",
+    "issue": "6",
+    "page": "1251",
+    "article-number": null,
+    "update-to": null,
+    "updated-by": null,
+    "relation": {},
+    "URL": "https://doi.org/10.3390/sym15061251"
+  },
+  {
+    "DOI": "10.1109/spw53761.2021.00009",
+    "title": [
+      "Troubleshooting an Intrusion Detection Dataset: the CICIDS2017 Case Study"
+    ],
+    "author": [
+      {
+        "given": "Gints",
+        "family": "Engelen",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Vera",
+        "family": "Rimmer",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Wouter",
+        "family": "Joosen",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          2021,
+          5
+        ]
+      ]
+    },
+    "container-title": [
+      "2021 IEEE Security and Privacy Workshops (SPW)"
+    ],
+    "volume": null,
+    "issue": null,
+    "page": "7-12",
+    "article-number": null,
+    "update-to": null,
+    "updated-by": null,
+    "relation": {},
+    "URL": "https://doi.org/10.1109/spw53761.2021.00009"
+  },
+  {
+    "DOI": "10.3390/electronics14010069",
+    "title": [
+      "Addressing Class Imbalance in Intrusion Detection: A Comprehensive Evaluation of Machine Learning Approaches"
+    ],
+    "author": [
+      {
+        "given": "Vaishnavi",
+        "family": "Shanmugam",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Faculty of Computer Science, University of New Brunswick, Fredericton, NB E3B 5A3, Canada"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-4330-3656",
+        "authenticated-orcid": false,
+        "given": "Roozbeh",
+        "family": "Razavi-Far",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Faculty of Computer Science, University of New Brunswick, Fredericton, NB E3B 5A3, Canada"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-9956-4003",
+        "authenticated-orcid": false,
+        "given": "Ehsan",
+        "family": "Hallaji",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Electrical and Computer Engineering, University of Windsor, Windsor, ON N9B 3P4, Canada"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          2024,
+          12,
+          27
+        ]
+      ]
+    },
+    "container-title": [
+      "Electronics"
+    ],
+    "volume": "14",
+    "issue": "1",
+    "page": "69",
+    "article-number": null,
+    "update-to": null,
+    "updated-by": null,
+    "relation": {},
+    "URL": "https://doi.org/10.3390/electronics14010069"
+  },
+  {
+    "DOI": "10.5220/0006639801080116",
+    "title": [
+      "Toward Generating a New Intrusion Detection Dataset and Intrusion Traffic Characterization"
+    ],
+    "author": [
+      {
+        "given": "Iman",
+        "family": "Sharafaldin",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "University of New Brunswick (UNB), Canada"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Arash",
+        "family": "Habibi Lashkari",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "University of New Brunswick (UNB), Canada"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Ali A.",
+        "family": "Ghorbani",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "University of New Brunswick (UNB), Canada"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          2018
+        ]
+      ]
+    },
+    "container-title": [
+      "Proceedings of the 4th International Conference on Information Systems Security and Privacy"
+    ],
+    "volume": null,
+    "issue": null,
+    "page": "108-116",
+    "article-number": null,
+    "update-to": null,
+    "updated-by": null,
+    "relation": {},
+    "URL": "https://doi.org/10.5220/0006639801080116"
+  },
+  {
+    "DOI": "10.1109/sp.2010.25",
+    "title": [
+      "Outside the Closed World: On Using Machine Learning for Network Intrusion Detection"
+    ],
+    "author": [
+      {
+        "given": "Robin",
+        "family": "Sommer",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Vern",
+        "family": "Paxson",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          2010
+        ]
+      ]
+    },
+    "container-title": [
+      "2010 IEEE Symposium on Security and Privacy"
+    ],
+    "volume": null,
+    "issue": null,
+    "page": "305-316",
+    "article-number": null,
+    "update-to": null,
+    "updated-by": null,
+    "relation": {},
+    "URL": "https://doi.org/10.1109/sp.2010.25"
+  },
+  {
+    "DOI": "10.1371/journal.pone.0118432",
+    "title": [
+      "The Precision-Recall Plot Is More Informative than the ROC Plot When Evaluating Binary Classifiers on Imbalanced Datasets"
+    ],
+    "author": [
+      {
+        "given": "Takaya",
+        "family": "Saito",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Marc",
+        "family": "Rehmsmeier",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          2015,
+          3,
+          4
+        ]
+      ]
+    },
+    "container-title": [
+      "PLOS ONE"
+    ],
+    "volume": "10",
+    "issue": "3",
+    "page": "e0118432",
+    "article-number": null,
+    "update-to": null,
+    "updated-by": null,
+    "relation": {
+      "has-review": [
+        {
+          "id-type": "doi",
+          "id": "10.3410/f.725375858.793530299",
+          "asserted-by": "object"
+        }
+      ],
+      "has-part": [
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1371/journal.pone.0118432.g001",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1371/journal.pone.0118432.g002",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1371/journal.pone.0118432.g003",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1371/journal.pone.0118432.g004",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1371/journal.pone.0118432.g005",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1371/journal.pone.0118432.g006",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1371/journal.pone.0118432.g007",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1371/journal.pone.0118432.t001",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1371/journal.pone.0118432.t002",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1371/journal.pone.0118432.t003",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1371/journal.pone.0118432.t004",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1371/journal.pone.0118432.t005",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1371/journal.pone.0118432.s001",
+          "asserted-by": "subject"
+        }
+      ]
+    },
+    "URL": "https://doi.org/10.1371/journal.pone.0118432"
+  },
+  {
+    "DOI": "10.3390/electronics13061072",
+    "title": [
+      "Learn-IDS: Bridging Gaps between Datasets and Learning-Based Network Intrusion Detection"
+    ],
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0000-0003-3646-9479",
+        "authenticated-orcid": false,
+        "given": "Minxiao",
+        "family": "Wang",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "The Computer Engineering Program in the School of Electrical, Computer, and Biomedical Engineering, Southern Illinois University, Carbondale, IL 62901, USA"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0003-4837-6632",
+        "authenticated-orcid": false,
+        "given": "Ning",
+        "family": "Yang",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "The Information Technology Program in the School of Computing, Southern Illinois University, Carbondale, IL 62901, USA"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0003-1814-9682",
+        "authenticated-orcid": false,
+        "given": "Yanhui",
+        "family": "Guo",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Computer Science, University of Illinois, Springfield, IL 62703, USA"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0003-4869-8383",
+        "authenticated-orcid": false,
+        "given": "Ning",
+        "family": "Weng",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "The Computer Engineering Program in the School of Electrical, Computer, and Biomedical Engineering, Southern Illinois University, Carbondale, IL 62901, USA"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          2024,
+          3,
+          14
+        ]
+      ]
+    },
+    "container-title": [
+      "Electronics"
+    ],
+    "volume": "13",
+    "issue": "6",
+    "page": "1072",
+    "article-number": null,
+    "update-to": null,
+    "updated-by": null,
+    "relation": {},
+    "URL": "https://doi.org/10.3390/electronics13061072"
+  },
+  {
+    "DOI": "10.3390/electronics15173761",
+    "title": [
+      "Benchmark-Shift-Aware Intrusion Detection for Evolving Network Traffic: Cross-Dataset Generalization, Calibrated Alerting, and Score-Orientation Diagnostics"
+    ],
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0009-0000-9709-7432",
+        "authenticated-orcid": false,
+        "given": "Hyejin",
+        "family": "Jin",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "School of Software, College of Software Convergence, Kookmin University, Seoul 02707, Republic of Korea"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-4407-0348",
+        "authenticated-orcid": false,
+        "given": "Hongchul",
+        "family": "Lee",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "School of Industrial and Management Engineering, College of Engineering, Korea University, Seoul 02841, Republic of Korea"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          2026,
+          8,
+          22
+        ]
+      ]
+    },
+    "container-title": [
+      "Electronics"
+    ],
+    "volume": "15",
+    "issue": "17",
+    "page": "3761",
+    "article-number": null,
+    "update-to": null,
+    "updated-by": null,
+    "relation": {},
+    "URL": "https://doi.org/10.3390/electronics15173761"
+  }
+]

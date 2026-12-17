@@ -1,0 +1,321 @@
+{
+  "schema_version": 2,
+  "status": "complete",
+  "data_mode": "synthetic_demo",
+  "python": "3.13.5 (tags/v3.13.5:6cb20a2, Jun 11 2025, 16:15:46) [MSC v.1943 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+  "numpy": "2.3.5",
+  "pandas": "2.2.3",
+  "sklearn": "1.8.0",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "models": [
+    "LR",
+    "RF",
+    "HGB"
+  ],
+  "feature_counts": [
+    6,
+    12
+  ],
+  "cap_per_file": 30000,
+  "features": [
+    "duration",
+    "fwd_packets",
+    "bwd_packets",
+    "fwd_bytes",
+    "bwd_bytes",
+    "fwd_len_mean",
+    "bwd_len_mean",
+    "flow_iat_mean",
+    "flow_iat_std",
+    "fwd_iat_mean",
+    "bwd_iat_mean",
+    "packet_len_mean"
+  ],
+  "before_clean": [
+    12000,
+    12000
+  ],
+  "after_clean": [
+    12000,
+    12000
+  ],
+  "cleaning": {
+    "2017": {
+      "input_rows": 12000,
+      "conflicting_label_rows_removed": 0,
+      "duplicate_rows_removed": 0,
+      "output_rows": 12000,
+      "benign_rows": 8914,
+      "attack_rows": 3086
+    },
+    "2018": {
+      "input_rows": 12000,
+      "conflicting_label_rows_removed": 0,
+      "duplicate_rows_removed": 0,
+      "output_rows": 12000,
+      "benign_rows": 9110,
+      "attack_rows": 2890
+    }
+  },
+  "files": {},
+  "splits": [
+    {
+      "source": "2017",
+      "seed": 42,
+      "train": {
+        "rows": 6000,
+        "attacks": 1578,
+        "groups": [
+          "synthetic_2",
+          "synthetic_3",
+          "synthetic_4"
+        ]
+      },
+      "validation": {
+        "rows": 2000,
+        "attacks": 487,
+        "groups": [
+          "synthetic_0"
+        ]
+      },
+      "internal_test": {
+        "rows": 4000,
+        "attacks": 1021,
+        "groups": [
+          "synthetic_1",
+          "synthetic_5"
+        ]
+      },
+      "external_test": {
+        "rows": 12000,
+        "attacks": 2890,
+        "groups": [
+          "synthetic_0",
+          "synthetic_1",
+          "synthetic_2",
+          "synthetic_3",
+          "synthetic_4",
+          "synthetic_5"
+        ]
+      },
+      "cross_overlap_removed": 0
+    },
+    {
+      "source": "2018",
+      "seed": 42,
+      "train": {
+        "rows": 6000,
+        "attacks": 1442,
+        "groups": [
+          "synthetic_2",
+          "synthetic_3",
+          "synthetic_4"
+        ]
+      },
+      "validation": {
+        "rows": 2000,
+        "attacks": 484,
+        "groups": [
+          "synthetic_0"
+        ]
+      },
+      "internal_test": {
+        "rows": 4000,
+        "attacks": 964,
+        "groups": [
+          "synthetic_1",
+          "synthetic_5"
+        ]
+      },
+      "external_test": {
+        "rows": 12000,
+        "attacks": 3086,
+        "groups": [
+          "synthetic_0",
+          "synthetic_1",
+          "synthetic_2",
+          "synthetic_3",
+          "synthetic_4",
+          "synthetic_5"
+        ]
+      },
+      "cross_overlap_removed": 0
+    },
+    {
+      "source": "2017",
+      "seed": 43,
+      "train": {
+        "rows": 6000,
+        "attacks": 1553,
+        "groups": [
+          "synthetic_0",
+          "synthetic_3",
+          "synthetic_4"
+        ]
+      },
+      "validation": {
+        "rows": 2000,
+        "attacks": 495,
+        "groups": [
+          "synthetic_1"
+        ]
+      },
+      "internal_test": {
+        "rows": 4000,
+        "attacks": 1038,
+        "groups": [
+          "synthetic_2",
+          "synthetic_5"
+        ]
+      },
+      "external_test": {
+        "rows": 12000,
+        "attacks": 2890,
+        "groups": [
+          "synthetic_0",
+          "synthetic_1",
+          "synthetic_2",
+          "synthetic_3",
+          "synthetic_4",
+          "synthetic_5"
+        ]
+      },
+      "cross_overlap_removed": 0
+    },
+    {
+      "source": "2018",
+      "seed": 43,
+      "train": {
+        "rows": 6000,
+        "attacks": 1451,
+        "groups": [
+          "synthetic_0",
+          "synthetic_3",
+          "synthetic_4"
+        ]
+      },
+      "validation": {
+        "rows": 2000,
+        "attacks": 480,
+        "groups": [
+          "synthetic_1"
+        ]
+      },
+      "internal_test": {
+        "rows": 4000,
+        "attacks": 959,
+        "groups": [
+          "synthetic_2",
+          "synthetic_5"
+        ]
+      },
+      "external_test": {
+        "rows": 12000,
+        "attacks": 3086,
+        "groups": [
+          "synthetic_0",
+          "synthetic_1",
+          "synthetic_2",
+          "synthetic_3",
+          "synthetic_4",
+          "synthetic_5"
+        ]
+      },
+      "cross_overlap_removed": 0
+    },
+    {
+      "source": "2017",
+      "seed": 44,
+      "train": {
+        "rows": 6000,
+        "attacks": 1561,
+        "groups": [
+          "synthetic_1",
+          "synthetic_3",
+          "synthetic_4"
+        ]
+      },
+      "validation": {
+        "rows": 2000,
+        "attacks": 526,
+        "groups": [
+          "synthetic_5"
+        ]
+      },
+      "internal_test": {
+        "rows": 4000,
+        "attacks": 999,
+        "groups": [
+          "synthetic_0",
+          "synthetic_2"
+        ]
+      },
+      "external_test": {
+        "rows": 12000,
+        "attacks": 2890,
+        "groups": [
+          "synthetic_0",
+          "synthetic_1",
+          "synthetic_2",
+          "synthetic_3",
+          "synthetic_4",
+          "synthetic_5"
+        ]
+      },
+      "cross_overlap_removed": 0
+    },
+    {
+      "source": "2018",
+      "seed": 44,
+      "train": {
+        "rows": 6000,
+        "attacks": 1447,
+        "groups": [
+          "synthetic_1",
+          "synthetic_3",
+          "synthetic_4"
+        ]
+      },
+      "validation": {
+        "rows": 2000,
+        "attacks": 484,
+        "groups": [
+          "synthetic_5"
+        ]
+      },
+      "internal_test": {
+        "rows": 4000,
+        "attacks": 959,
+        "groups": [
+          "synthetic_0",
+          "synthetic_2"
+        ]
+      },
+      "external_test": {
+        "rows": 12000,
+        "attacks": 3086,
+        "groups": [
+          "synthetic_0",
+          "synthetic_1",
+          "synthetic_2",
+          "synthetic_3",
+          "synthetic_4",
+          "synthetic_5"
+        ]
+      },
+      "cross_overlap_removed": 0
+    }
+  ],
+  "latency_measured": true,
+  "prediction_preview_limit_per_evaluation": 2000,
+  "prediction_preview_rows": 288000,
+  "prediction_preview_sampling": "uniform without replacement, seeded per evaluation",
+  "demo_rows_per_group": 2000,
+  "experiment_sha256": "a9182a4acb7797a1b199508c371c04413b6bf6eb4c1d8eca823df69b6d0481f6"
+}

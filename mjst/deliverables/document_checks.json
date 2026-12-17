@@ -1,0 +1,22 @@
+{
+  "template_hash_unchanged": true,
+  "preserve_only_parts_unchanged": true,
+  "blind_identity_check": true,
+  "tables_4_7_cant_split_and_keep_next": true,
+  "word_field_refresh": "updateFields enabled; refresh in Word",
+  "pdf_layout": "Separately typeset reading copy; not a native Word rendering.",
+  "docx_visual_verification": "Final actual DOCX inspected via docx-preview 0.3.6 and Chromium: 16 approximate pages, all content present; Tables 4 and 7 each intact. Native Word pagination and page fields remain to be refreshed.",
+  "docx_sha256": "3bc8a5fda2b790331cc2e2fb8634e12cdfe356c91b3178f59642dec8e3470557",
+  "pdf_visual_verification": "All 15 reading-copy pages, all four completion-report pages and title page inspected; Tables 4 and 7 intact.",
+  "approximate_docx_table_pages": {
+    "4": 8,
+    "7": 12
+  },
+  "pdf_reading_copy_table_pages": {
+    "4": 7,
+    "7": 11
+  },
+  "pdf_reading_copy_pages": 15,
+  "completion_report_pages": 4,
+  "native_word_render_available": false
+}
